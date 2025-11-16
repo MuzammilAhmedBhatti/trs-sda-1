@@ -1,0 +1,221 @@
+@startuml
+left to right direction
+!theme plain
+
+' ========== Core User Management ==========
+class User #lightblue {
+    +userId : int
+    +name : String
+    +role : String
+
+    +register()
+    +login()
+    +logout()
+    +updateProfile()
+}
+
+class ContactDetails #lightblue {
+    +email : String
+    +phone : String
+    +password : String
+
+    +updateContact()
+    +resetPassword()
+}
+
+class Admin #lightcyan {
+    +adminId : int
+}
+
+class Customer #lightcyan {
+    +customerId : int
+
+    +searchMovies()
+    +viewBookings()
+    +cancelBooking()
+    +bookTickets()
+}
+
+User "1" *-- "1" ContactDetails : has
+User <|-- Admin
+User <|-- Customer
+
+' Admin delegates responsibilities
+class MovieManager #lightcoral {
+    +addMovie()
+    +updateMovie()
+    +removeMovie()
+    +updateSchedule()
+}
+
+class ReportManager #lightcoral {
+    +generateReport()
+    +viewReports()
+}
+
+class PolicyManager #lightcoral {
+    +setPolicies()
+    +changeTicketPrices()
+}
+
+class PromotionManager #lightcoral {
+    +managePromotions()
+}
+
+Admin --> MovieManager : uses
+Admin --> ReportManager : uses
+Admin --> PolicyManager : uses
+Admin --> PromotionManager : uses
+
+' ========== Movies & Scheduling ==========
+class Movie #lightgreen {
+    +movieId : int
+    +title : String
+    +genre : String
+    +duration : int
+    +rating : String
+
+    +getDetails()
+}
+
+class Schedule #lightgreen {
+    +scheduleId : int
+    +date : Date
+    +time : Time
+
+    +getSchedule()
+}
+
+class ExperienceType #palegreen {
+    +experienceId : int
+    +name : String (2D, 3D, IMAX, Dolby Atmos)
+    +description : String
+    +priceMultiplier : double
+
+    +getExperienceInfo()
+}
+
+Movie "1" -- "many" Schedule : has
+Schedule "1" -- "1" ExperienceType : has
+
+class Seat #lightyellow {
+    +seatId : int
+    +seatNumber : String
+    +seatType : String
+    +isAvailable : boolean
+
+    +reserveSeat()
+    +releaseSeat()
+    +getAvailability()
+}
+
+Schedule "1" -- "many" Seat : has
+
+' ========== Ticket Booking ==========
+class Booking #orange {
+    +bookingId : int
+    +bookingDate : Date
+    +status : String
+
+    +createBooking()
+    +cancelBooking()
+    +getBookingDetails()
+}
+
+class FareCalculator #wheat {
+    +baseFare : double
+    +totalFare : double
+
+    +calculateFare()
+    +applyDiscount()
+    +applyExperienceMultiplier()
+}
+
+Customer "1" -- "many" Booking : makes
+Booking "1" -- "many" Seat : reserves
+Booking "1" -- "1" Schedule : refers to
+Booking "1" -- "1" FareCalculator : calculated by
+
+class Ticket #peachpuff {
+    +ticketId : int
+    +issueDate : Date
+
+    +generateTicket()
+    +viewTicket()
+}
+
+Booking "1" *-- "many" Ticket : generates
+
+' ========== Payment & Discounts ==========
+abstract class Payment #lightpink {
+    +paymentId : int
+    +amount : double
+    +paymentDate : Date
+    +status : String
+
+    +processPayment()
+    +refund()
+}
+
+class Card #mistyrose {
+    +cardNumber : String
+    +cardHolderName : String
+    +expiryDate : Date
+    +cvv : String
+    +cardType : String
+
+    +validateCard()
+}
+
+class BankTransfer #mistyrose {
+    +accountNumber : String
+    +bankName : String
+    +routingNumber : String
+    +transferReference : String
+
+    +validateTransfer()
+}
+
+Payment <|-- Card
+Payment <|-- BankTransfer
+
+Booking "1" -- "1" Payment : paid by
+
+class Discount #plum {
+    +discountId : int
+    +code : String
+    +percentage : double
+    +expiryDate : Date
+
+    +validateDiscount()
+    +applyDiscount()
+}
+
+Booking "0..1" -- "1" Discount : applies
+
+' ========== Notifications & Support ==========
+class Notification #lavender {
+    +notificationId : int
+    +type : String
+    +message : String
+    +dateSent : Date
+
+    +sendNotification()
+}
+
+Customer "1" -- "many" Notification : receives
+
+class SupportRequest #thistle {
+    +requestId : int
+    +message : String
+    +status : String
+    +dateCreated : Date
+
+    +submitRequest()
+    +updateStatus()
+}
+
+Customer "1" -- "many" SupportRequest : submits
+
+@enduml
+
