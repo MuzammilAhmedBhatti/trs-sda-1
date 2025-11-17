@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.trs.controller.PricingController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #FF9800;">
+            <padding>
+                <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+            </padding>
+            <Button text="← Back" onAction="#handleBack" style="-fx-background-color: white; -fx-text-fill: #FF9800;"/>
+            <Label text="Pricing Management" style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="20.0">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            
+            <!-- Base Price Section -->
+            <VBox spacing="10.0" style="-fx-background-color: #f5f5f5; -fx-padding: 15; -fx-background-radius: 5;">
+                <Label text="Base Ticket Price" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                    <Label text="Price: $"/>
+                    <TextField fx:id="basePriceField" prefWidth="100" promptText="10.00"/>
+                    <Button text="Update Base Price" onAction="#handleUpdateBasePrice" 
+                            style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                </HBox>
+            </VBox>
+            
+            <!-- Experience Types Section -->
+            <VBox spacing="10.0" VBox.vgrow="ALWAYS">
+                <Label text="Experience Type Multipliers" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+                <TableView fx:id="experienceTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn text="Experience Type" prefWidth="200">
+                            <cellValueFactory><PropertyValueFactory property="experienceName" /></cellValueFactory>
+                        </TableColumn>
+                        <TableColumn text="Multiplier" prefWidth="100">
+                            <cellValueFactory><PropertyValueFactory property="priceMultiplier" /></cellValueFactory>
+                        </TableColumn>
+                        <TableColumn text="Final Price" prefWidth="100"/>
+                    </columns>
+                </TableView>
+                <Label fx:id="infoLabel" text="Final Price = Base Price × Multiplier" style="-fx-font-style: italic;"/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>
