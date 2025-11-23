@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.trs.controller.ScheduleManagementController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #2196F3;">
+            <padding>
+                <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+            </padding>
+            <Button text="← Back" onAction="#handleBack" style="-fx-background-color: white; -fx-text-fill: #2196F3;"/>
+            <Label text="Schedule Management" style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="15.0">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <Button text="+ Add Schedule" onAction="#handleAddSchedule" 
+                        style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;"/>
+                <Button text="🔄 Refresh" onAction="#handleRefresh" 
+                        style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-padding: 10 20;"/>
+            </HBox>
+            
+            <TableView fx:id="scheduleTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn text="ID" prefWidth="50">
+                        <cellValueFactory><javafx.scene.control.cell.PropertyValueFactory property="scheduleId" /></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Movie" prefWidth="200">
+                        <cellValueFactory><javafx.scene.control.cell.PropertyValueFactory property="movieTitle" /></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Experience" prefWidth="100">
+                        <cellValueFactory><javafx.scene.control.cell.PropertyValueFactory property="experienceName" /></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Date" prefWidth="100">
+                        <cellValueFactory><javafx.scene.control.cell.PropertyValueFactory property="showDate" /></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Time" prefWidth="100">
+                        <cellValueFactory><javafx.scene.control.cell.PropertyValueFactory property="showTime" /></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Hall" prefWidth="100">
+                        <cellValueFactory><javafx.scene.control.cell.PropertyValueFactory property="hallName" /></cellValueFactory>
+                    </TableColumn>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>
