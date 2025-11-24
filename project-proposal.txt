@@ -1,0 +1,39 @@
+User Management 
+1. The system shall allow users to register by providing personal details (name, email, 
+phone number, password). 
+2. The system shall allow users to log in using their email/username and password. 
+3. The system shall allow users to reset their password through email verification. 
+4. The system shall allow users to update their personal profile information. 
+5. The system shall provide role-based access (e.g., Admin, Customer, Support Staff). 
+Ticket Booking 
+6. The system shall allow users to search for available tickets by date, time, movie, and 
+movie experience type (2D, 3D, IMAX, Dolby Atmos). 
+7. The system shall display available seats in a graphical or tabular format. 
+8. The system shall allow users to select seats of their choice. 
+9. The system shall allow users to book single or multiple tickets in one transaction. 
+10. The system shall generate a unique booking ID for each confirmed reservation. 
+Payment & Pricing 
+11. The system shall calculate the total fare based on movie experience type, seat type, and 
+number of tickets. 
+12. The system shall allow users to pay online via credit card, debit card, mobile wallet, or 
+bank transfer. 
+13. The system shall send a payment confirmation upon successful transaction. 
+14. The system shall automatically cancel bookings if payment is not received within a set 
+time. 
+15. The system shall provide an option for applying discount codes, vouchers, promotional 
+offers, and loyalty points. 
+Ticket Management 
+16. The system shall generate an electronic ticket (e-ticket) after successful booking. 
+17. The system shall allow users to cancel tickets before the showtime (based on rules). 
+18. The system shall allow users to view their booking history. 
+Admin & Management 
+19. The system shall allow administrators to add, update, or delete movies, schedules, and 
+ticket prices. 
+20. The system shall allow administrators to manage seat availability in real time. 
+21. The system shall provide administrators with booking statistics and reports. 
+22. The system shall allow administrators to set cancellation and refund policies. 
+23. The system shall allow administrators to manage promotional codes and discount. 
+Notifications & Support 
+24. The system shall send reminders to users before the showtime. 
+25. The system shall notify users in case of schedule changes or cancellations. 
+26. The system shall provide customer support via contact form.
