@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.trs.controller.PromoCodeController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #E91E63;">
+            <padding>
+                <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+            </padding>
+            <Button text="← Back" onAction="#handleBack" style="-fx-background-color: white; -fx-text-fill: #E91E63;"/>
+            <Label text="Promo Code Management" style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="15.0">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <Button text="+ Add Promo Code" onAction="#handleAddPromoCode" 
+                        style="-fx-background-color: #E91E63; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;"/>
+                <Button text="Refresh" onAction="#handleRefresh" 
+                        style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-padding: 10 20;"/>
+            </HBox>
+            
+            <TableView fx:id="promoTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn text="ID" prefWidth="50">
+                        <cellValueFactory><PropertyValueFactory property="promoId" /></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Code" prefWidth="150">
+                        <cellValueFactory><PropertyValueFactory property="code" /></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Discount (%)" prefWidth="100">
+                        <cellValueFactory><PropertyValueFactory property="discountPercent" /></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Active" prefWidth="80">
+                        <cellValueFactory><PropertyValueFactory property="active" /></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Created Date" prefWidth="120">
+                        <cellValueFactory><PropertyValueFactory property="createdDate" /></cellValueFactory>
+                    </TableColumn>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>
