@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.trs.controller.MovieManagementController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #4CAF50;">
+            <padding>
+                <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+            </padding>
+            <Button text="← Back" onAction="#handleBack" style="-fx-background-color: white; -fx-text-fill: #4CAF50;"/>
+            <Label text="Movie Management" style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="15.0">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <Button text="+ Add Movie" onAction="#handleAddMovie" 
+                        style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;"/>
+                <Button text="🔄 Refresh" onAction="#handleRefresh" 
+                        style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-padding: 10 20;"/>
+            </HBox>
+            
+            <TableView fx:id="movieTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn text="ID" prefWidth="50">
+                        <cellValueFactory><PropertyValueFactory property="movieId" /></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Title" prefWidth="200">
+                        <cellValueFactory><PropertyValueFactory property="title" /></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Genre" prefWidth="100">
+                        <cellValueFactory><PropertyValueFactory property="genre" /></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Duration (min)" prefWidth="100">
+                        <cellValueFactory><PropertyValueFactory property="duration" /></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Rating" prefWidth="80">
+                        <cellValueFactory><PropertyValueFactory property="rating" /></cellValueFactory>
+                    </TableColumn>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>
