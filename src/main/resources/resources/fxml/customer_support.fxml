@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.trs.controller.CustomerSupportController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #4CAF50;">
+            <padding>
+                <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+            </padding>
+            <Button text="← Back" onAction="#handleBack" style="-fx-background-color: white; -fx-text-fill: #4CAF50;"/>
+            <Label fx:id="titleLabel" text="Customer Support - FAQ" style="-fx-text-fill: white; -fx-font-size: 20; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: white;">
+            <VBox spacing="20.0" style="-fx-padding: 30;">
+                
+                <!-- General Questions -->
+                <VBox spacing="15.0" style="-fx-background-color: #f5f5f5; -fx-padding: 20; -fx-background-radius: 10;">
+                    <Label text="General Questions" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #4CAF50;"/>
+                    
+                    <VBox spacing="10.0">
+                        <Label text="Q: How do I book tickets?" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+                        <Label text="A: Browse available movies on the dashboard, select a showtime, choose your seats, and proceed to payment. You can apply promo codes during checkout for discounts." wrapText="true" style="-fx-text-fill: #555;"/>
+                    </VBox>
+                    
+                    <Separator/>
+                    
+                    <VBox spacing="10.0">
+                        <Label text="Q: Can I cancel or modify my booking?" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+                        <Label text="A: Currently, bookings are final once confirmed. Please contact our support team if you need assistance with special circumstances." wrapText="true" style="-fx-text-fill: #555;"/>
+                    </VBox>
+                    
+                    <Separator/>
+                    
+                    <VBox spacing="10.0">
+                        <Label text="Q: How can I view my booking history?" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+                        <Label text="A: Click on 'My Bookings' button in the dashboard to view all your past and current bookings with complete details." wrapText="true" style="-fx-text-fill: #555;"/>
+                    </VBox>
+                </VBox>
+                
+                <!-- Payment Questions -->
+                <VBox spacing="15.0" style="-fx-background-color: #f5f5f5; -fx-padding: 20; -fx-background-radius: 10;">
+                    <Label text="Payment and Pricing" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #4CAF50;"/>
+                    
+                    <VBox spacing="10.0">
+                        <Label text="Q: What payment methods are accepted?" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+                        <Label text="A: We accept Credit/Debit Cards, Mobile Wallets, and Bank Transfers. All payments are processed securely." wrapText="true" style="-fx-text-fill: #555;"/>
+                    </VBox>
+                    
+                    <Separator/>
+                    
+                    <VBox spacing="10.0">
+                        <Label text="Q: How do promo codes work?" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+                        <Label text="A: Enter your promo code at the payment page and click 'Apply'. The discount will be automatically calculated and shown before you complete payment." wrapText="true" style="-fx-text-fill: #555;"/>
+                    </VBox>
+                    
+                    <Separator/>
+                    
+                    <VBox spacing="10.0">
+                        <Label text="Q: Why do different experience types have different prices?" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+                        <Label text="A: Premium experiences like IMAX, 3D, and Dolby Atmos offer enhanced viewing quality and therefore have higher ticket prices. Standard 2D screenings are the most affordable option." wrapText="true" style="-fx-text-fill: #555;"/>
+                    </VBox>
+                </VBox>
+                
+                <!-- Account Questions -->
+                <VBox spacing="15.0" style="-fx-background-color: #f5f5f5; -fx-padding: 20; -fx-background-radius: 10;">
+                    <Label text="Account Management" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #4CAF50;"/>
+                    
+                    <VBox spacing="10.0">
+                        <Label text="Q: How do I update my profile information?" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+                        <Label text="A: Click on 'My Profile' in the dashboard. You can update your name, email, phone number, and password from there." wrapText="true" style="-fx-text-fill: #555;"/>
+                    </VBox>
+                    
+                    <Separator/>
+                    
+                    <VBox spacing="10.0">
+                        <Label text="Q: I forgot my password. What should I do?" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+                        <Label text="A: Click on 'Forgot Password?' on the login page. Enter your email address and follow the instructions to reset your password." wrapText="true" style="-fx-text-fill: #555;"/>
+                    </VBox>
+                    
+                    <Separator/>
+                    
+                    <VBox spacing="10.0">
+                        <Label text="Q: Is my personal information secure?" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+                        <Label text="A: Yes, we use industry-standard encryption and security measures to protect your personal and payment information." wrapText="true" style="-fx-text-fill: #555;"/>
+                    </VBox>
+                </VBox>
+                
+                <!-- Seat Selection Questions -->
+                <VBox spacing="15.0" style="-fx-background-color: #f5f5f5; -fx-padding: 20; -fx-background-radius: 10;">
+                    <Label text="Seat Selection" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #4CAF50;"/>
+                    
+                    <VBox spacing="10.0">
+                        <Label text="Q: Can I select multiple seats at once?" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+                        <Label text="A: Yes! Simply click on multiple seats in the seat selection screen. Your total will update automatically as you select or deselect seats." wrapText="true" style="-fx-text-fill: #555;"/>
+                    </VBox>
+                    
+                    <Separator/>
+                    
+                    <VBox spacing="10.0">
+                        <Label text="Q: What do the different seat colors mean?" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+                        <Label text="A: Green seats are available, red seats are already booked, and blue seats are your current selection." wrapText="true" style="-fx-text-fill: #555;"/>
+                    </VBox>
+                    
+                    <Separator/>
+                    
+                    <VBox spacing="10.0">
+                        <Label text="Q: Can I choose seats next to each other?" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+                        <Label text="A: Absolutely! The seat map shows the exact theater layout. Click on adjacent seats to book seats next to each other." wrapText="true" style="-fx-text-fill: #555;"/>
+                    </VBox>
+                </VBox>
+                
+                <!-- Policies Section -->
+                <VBox spacing="15.0" style="-fx-background-color: #f5f5f5; -fx-padding: 20; -fx-background-radius: 10;">
+                    <Label text="Cancellation and Refund Policies" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #4CAF50;"/>
+                    
+                    <VBox spacing="10.0">
+                        <Label text="Cancellation Policy:" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+                        <Label fx:id="cancellationPolicyLabel" text="Loading..." wrapText="true" style="-fx-text-fill: #555;"/>
+                    </VBox>
+                    
+                    <Separator/>
+                    
+                    <VBox spacing="10.0">
+                        <Label text="Refund Policy:" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+                        <Label fx:id="refundPolicyLabel" text="Loading..." wrapText="true" style="-fx-text-fill: #555;"/>
+                    </VBox>
+                </VBox>
+                
+                <!-- Contact Section -->
+                <VBox spacing="10.0" style="-fx-background-color: #E3F2FD; -fx-padding: 20; -fx-background-radius: 10;">
+                    <Label text="Still have questions?" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #1976D2;"/>
+                    <Label text="Contact our support team:" style="-fx-font-size: 14;"/>
+                    <Label text="📧 Email: support@trs.com" style="-fx-font-size: 13;"/>
+                    <Label text="📞 Phone: +1 (555) 123-4567" style="-fx-font-size: 13;"/>
+                    <Label text="⏰ Hours: Monday - Sunday, 9:00 AM - 9:00 PM" style="-fx-font-size: 13;"/>
+                </VBox>
+                
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
